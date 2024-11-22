@@ -314,7 +314,7 @@
     </target>
 
     <target name="canonicalize-source" description="Creates a canonicalized version of the mei-source.xml, i.e., resolves xincludes and puts result in `build/mei-source_canonicalized_v{mei-version}`." depends="init-mei-classpath">
-        <echo unless:set="canonicalize-source.done">canonicalizing source...</echo>
+        <echo unless:set="canonicalize-source.done" message="canonicalizing source..."/>
         <java unless:set="canonicalize-source.done" classname="net.sf.saxon.Transform" classpathref="mei.classpath" failonerror="true" fork="true">
             <arg value="-s:${basedir}/source/mei-source.xml"/>
             <arg value="-xsl:${basedir}/utils/canonicalization/copy.xsl"/>
@@ -658,8 +658,8 @@
     <target name="compare-versions" description="Compares the canonicalized sources of the MEI dev version with the previous stable version and creates an HTML output; custom versions and output folder can be set via -Dsource, -Dold and -Doutput input params." depends="validate-source">
         <!-- set source file -->
         <property name="source.default" value="${canonicalized.source.path}"/>
-        <echo level="verbose">source.default: ${source.default}</echo>
-        <echo level="verbose">source user input: ${source}</echo>
+        <echo level="verbose" message="source.default: ${source.default}"/>
+        <echo level="verbose" message="source user input: ${source}"/>
 
         <condition property="source.file" value="${source}" else="${source.default}">
             <isset property="source"/>
@@ -673,8 +673,8 @@
         </condition>
         <get src="https://raw.githubusercontent.com/music-encoding/schema/main/${meiversion.latest}/${canonicalized.file.latest}" dest="${old.default}" unless:true="${old.default-available}"/>
 
-        <echo level="verbose">old.default: ${old.default}</echo>
-        <echo level="verbose">old user input: ${old}</echo>
+        <echo level="verbose" message="old.default: ${old.default}"/>
+        <echo level="verbose" message="old user input: ${old}"/>
 
         <condition property="old.file" value="${old}" else="${old.default}">
             <isset property="old"/>
@@ -691,8 +691,8 @@
 
         <!-- set ouput folder -->
         <property name="output.default" value="./utils/compare_versions/"/>
-        <echo level="verbose">output.default: ${output.default}</echo>
-        <echo level="verbose">output user input: ${output}</echo>
+        <echo level="verbose" message="output.default: ${output.default}"/>
+        <echo level="verbose" message="output user input: ${output}"/>
 
         <condition property="output.folder" value="${output}" else="${output.default}">
             <isset property="output"/>
